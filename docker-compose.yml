@@ -8,7 +8,7 @@
       - ./loki-config.yaml:/etc/loki/local-config.yaml
      command: -config.file=/etc/loki/local-config.yaml
    prometheus:
-     image: prom/prometheus:v2.51.0
+     image: prom/prometheus:v2.51.0@sha256:5ccad477d0057e62a7cd1981ffcc43785ac10c5a35522dc207466ff7e7ec845f
      command:
        - --web.enable-remote-write-receiver
        - --config.file=/etc/prometheus/prometheus.yml
@@ -48,11 +48,11 @@
            editable: false
          EOF
          /run.sh
-     image: grafana/grafana:latest
+     image: grafana/grafana:latest@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
      ports:
        - "3000:3000"
    alloy:
-    image: grafana/alloy:latest
+    image: grafana/alloy:latest@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74
     ports:
       - 12345:12345
       - 4317:4317
